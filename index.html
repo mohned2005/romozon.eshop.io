@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaStore | متجر مهند التجريبي (محاكاة أمازون)</title>
+    
+    <style>
+        /* CSS Global Styles */
+        :root {
+            --amazon-blue: #131921;
+            --amazon-orange: #ff9900;
+            --light-bg: #eaeded;
+            --card-bg: #fff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            direction: rtl; 
+        }
+
+        /* 1. Header (شريط التنقل العلوي) */
+        .header {
+            background-color: var(--amazon-blue);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--amazon-orange);
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 0.9em;
+        }
+
+        /* 2. Search Bar (شريط البحث والتصنيفات) */
+        .search-bar {
+            background-color: #232f3e;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-select {
+            padding: 8px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            background-color: #ccc;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 8px 10px;
+            border: none;
+        }
+
+        .search-button {
+            background-color: var(--amazon-orange);
+            color: var(--amazon-blue);
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+            font-weight: bold;
+        }
+
+        /* 3. Main Content (قسم المنتجات) */
+        .main-content {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* تعديل الحجم ليتناسب مع الشاشات */
+            gap: 20px;
+        }
+
+        .category-section {
+            grid-column: 1 / -1; 
+            margin-top: 30px;
+        }
+
+        .category-section h2 {
+            font-size: 1.8em;
+            color: var(--amazon-blue);
+            border-bottom: 2px solid var(--amazon-orange);
+            padding-bottom: 5px;
+        }
+
+        /* Product Card (بطاقة المنتج) */
+        .product-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 180px; 
+            object-fit: cover;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .product-title {
+            font-size: 1.1em;
+            margin: 10px 0;
+            height: 40px; 
+            overflow: hidden;
+            text-align: right;
+        }
+
+        .product-price {
+            font-size: 1.4em;
+            color: #b12704;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart {
+            background-color: var(--amazon-orange);
+            color: var(--amazon-blue);
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .add-to-cart:hover {
+            background-color: #f7a938;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">MegaStore</div>
+        <div class="nav-links">
+            <a href="#">مرحباً، تسجيل الدخول</a>
+            <a href="#">الطلبات</a>
+            <a href="#">عربة التسوق (0)</a>
+        </div>
+    </header>
+
+    <nav class="search-bar">
+        <select class="category-select">
+            <option>جميع التصنيفات</option>
+            <option>إلكترونيات</option>
+            <option>ملابس</option>
+            <option>منزل ومطبخ</option>
+            <option>كتب</option>
+        </select>
+        <input type="text" class="search-input" placeholder="ابحث في المتجر">
+        <button class="search-button">بحث</button>
+    </nav>
+
+    <main class="main-content">
+        
+        <div class="category-section"><h2>منتجات مميزة لهذا الأسبوع</h2></div>
+        
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=1" alt="منتج وهمي 1">
+            <div class="product-title">ساعة ذكية بشاشة OLED وخدمة تحديد المواقع (GPS)</div>
+            <div class="product-price">199.99 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=2" alt="منتج وهمي 2">
+            <div class="product-title">كتاب "أساسيات البرمجة بلغة بايثون" للمبتدئين</div>
+            <div class="product-price">199.99 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=3" alt="منتج وهمي 3">
+            <div class="product-title">آلة قهوة اسبريسو احترافية بضغط 15 بار</div>
+            <div class="product-price">199.99 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=4" alt="منتج وهمي 4">
+            <div class="product-title">سماعات رأس لاسلكية بخاصية إلغاء الضوضاء الفعال</div>
+            <div class="product-price">199.99 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+
+
+        <div class="category-section"><h2>الإلكترونيات والأجهزة الحديثة</h2></div>
+        
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=5" alt="منتج وهمي 5">
+            <div class="product-title">محرك أقراص SSD خارجي بسعة 1 تيرابايت</div>
+            <div class="product-price">349.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=6" alt="منتج وهمي 6">
+            <div class="product-title">ماوس ألعاب لاسلكي بدقة عالية</div>
+            <div class="product-price">349.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=7" alt="منتج وهمي 7">
+            <div class="product-title">شاشة كمبيوتر منحنية مقاس 27 بوصة</div>
+            <div class="product-price">349.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=8" alt="منتج وهمي 8">
+            <div class="product-title">كاميرا ويب بدقة 4K مع ميكروفون مدمج</div>
+            <div class="product-price">349.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+
+        
+        <div class="category-section"><h2>مستلزمات المنزل والمطبخ</h2></div>
+        
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=9" alt="منتج وهمي 9">
+            <div class="product-title">مكنسة كهربائية روبوتية بمسح ذكي</div>
+            <div class="product-price">799.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=10" alt="منتج وهمي 10">
+            <div class="product-title">طقم أواني طهي من الفولاذ المقاوم للصدأ</div>
+            <div class="product-price">799.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=11" alt="منتج وهمي 11">
+            <div class="product-title">موزع صابون آلي ومستشعر حركة</div>
+            <div class="product-price">799.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=12" alt="منتج وهمي 12">
+            <div class="product-title">حامل هاتف مكتبي مرن وقابل للتعديل</div>
+            <div class="product-price">799.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+
+        <div class="category-section"><h2>الأدوات ومعدات العمل</h2></div>
+        
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=13" alt="منتج وهمي 13">
+            <div class="product-title">طقم مفكات براغي متعددة الأغراض (20 قطعة)</div>
+            <div class="product-price">125.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=14" alt="منتج وهمي 14">
+            <div class="product-title">مقياس حرارة رقمي ليزري دقيق</div>
+            <div class="product-price">125.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=15" alt="منتج وهمي 15">
+            <div class="product-title">مجموعة براغي ومثبتات من الفولاذ (200 قطعة)</div>
+            <div class="product-price">125.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random=16" alt="منتج وهمي 16">
+            <div class="product-title">مصباح يدوي LED قوي وقابل للشحن</div>
+            <div class="product-price">125.00 ر.س</div>
+            <button class="add-to-cart">أضف إلى العربة</button>
+        </div>
+
+    </main>
+    
+</body>
+</html>
